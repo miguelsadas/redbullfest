@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Convite - Miguel Saldanha</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(135deg, #0a0f1c, #06080f);
+  color: #fff;
+  text-align: center;
+}
+
+header {
+  padding: 50px 20px;
+  background: linear-gradient(90deg, #06080f, #0c1b3a);
+  box-shadow: 0 0 30px rgba(0, 102, 255, 0.5);
+}
+
+h1 {
+  font-size: 2.5em;
+  letter-spacing: 3px;
+}
+
+.sub {
+  margin-top: 10px;
+  font-size: 18px;
+  color: #ccc;
+}
+
+.highlight {
+  color: #ff0033;
+  font-weight: bold;
+}
+
+.container {
+  padding: 30px;
+}
+
+.card {
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,0,0,0.3);
+  border-radius: 15px;
+  padding: 25px;
+  margin: 20px auto;
+  width: 85%;
+  box-shadow: 0 0 20px rgba(0,0,255,0.2);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+button {
+  background: linear-gradient(90deg, #001f5c, #ff0033);
+  border: none;
+  padding: 15px 25px;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+button.active {
+  background: linear-gradient(90deg, #ff0033, #001f5c);
+  box-shadow: 0 0 15px #ff0033;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.hidden {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.hidden.show {
+  max-height: 300px;
+  margin-top: 15px;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.galeria img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(255,0,0,0.5);
+  transition: 0.3s;
+}
+
+.galeria img:hover {
+  transform: scale(1.05);
+}
+
+footer {
+  margin-top: 40px;
+  padding: 20px;
+  background: #05070d;
+  color: #777;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h1>BOX!! BOX!! BOX!!</h1>
+  <p class="sub">Pit-stop obrigatório</p>
+  <p class="sub">Miguel Souza Saldanha • 20 anos</p>
+  <p class="sub highlight">Paddock da Redbull</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Convite Oficial</h2>
+    <p>Você foi convocado para uma noite de alta velocidade e comemoração.</p>
+  </div>
+
+  <div class="card">
+    <h2>Mais informações</h2>
+
+    <button onclick="toggle('endereco', this)">Ver local</button>
+    <div id="endereco" class="hidden">
+      Rua nova Jerusalém 93 mangueirão, as 18h no dia 30 de maio
+    </div>
+
+    <button onclick="toggle('presentes', this)">Sugestões de presentes</button>
+    <div id="presentes" class="hidden">
+      <p>Miniaturas de carros, fone de ouvido bluetooth</p>
+      <p>Itens da Fórmula 1 ou Red Bull</p>
+      <p>Mochilas, acessórios ou produtos de higiene</p>
+      <p>Camisas basicas tam (M), calças 44, tênis branco 42</p>
+    </div>
+
+    <button onclick="confirmar()">Confirmar presença</button>
+  </div>
+
+  <div class="card">
+    <h2>Galeria Red Bull</h2>
+    <p>O melhor da história</p>
+
+    <div class="galeria">
+      <img src="imagens/1.jpeg.jpeg">
+      <img src="imagens/2.jpeg.jpg">
+      <img src="imagens/3.jpeg.jpeg">
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Evento exclusivo
+</footer>
+
+<script>
+function toggle(id, btn) {
+  let sections = ["endereco", "presentes"];
+  let buttons = document.querySelectorAll("button");
+
+  sections.forEach(sec => {
+    let el = document.getElementById(sec);
+    if (sec === id) {
+      el.classList.toggle("show");
+    } else {
+      el.classList.remove("show");
+    }
+  });
+
+  buttons.forEach(b => b.classList.remove("active"));
+  btn.classList.toggle("active");
+}
+
+function confirmar() {
+  let nome = prompt("Digite seu nome:");
+  if(nome){
+    let msg = encodeURIComponent("Confirmo minha presença; " + nome);
+    window.open("https://wa.me/5591986032860?text=" + msg, "_blank");
+  }
+}
+</script>
+
+</body>
+</html>
